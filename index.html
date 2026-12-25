@@ -46,16 +46,16 @@ input{font:inherit;padding:10px;border-radius:12px;width:min(80%,290px);user-sel
 #panneau::before{content:"🏆  🏆  🏆  🏆  🏆  🏆  🏆  🏆  🏆  🏆  🏆  🏆";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:72px;line-height:1.8;opacity:.10;pointer-events:none;text-align:center}
 #panneau>*{position:relative;z-index:1}
 #grilleHeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(100%,1200px)}
-.carteHero{position:relative;background:linear-gradient(180deg,#ffb52e 0%,#f07835 55%,#d94b3c 100%);border:3px solid #0d0926;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 6px 20px #0005;aspect-ratio:4/3}
+.carteHero{position:relative;background:linear-gradient(180deg,#ffb52e 0%,#f07835 55%,#d94b3c 100%);border:3px solid #0d0926;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 6px 20px #0005}
 .carteHero.selectionne{outline:4px solid #ffd21f}.carteHero.verrouille{filter:grayscale(.75);opacity:.65}
-.portraitHero{display:block;width:100%;height:100%}
+.portraitHero{display:block;width:100%;height:auto}
 .badgeHero{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#ff5a4d;border:3px solid #0d0926;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
 .nomHero{position:absolute;left:0;right:0;bottom:0;background:#050508;color:#ffd21f;text-align:center;font-size:1.1rem;padding:6px 4px;letter-spacing:1px}
 
 #grilleSkins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(100%,1100px)}
 .carteSkin{background:#0b2d68cc;border:2px solid #5db9ff;border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .carteSkin.selectionne{outline:3px solid #ffd21f}
-.carteSkin canvas{width:100%;height:110px;background:linear-gradient(180deg,#ffb52e,#d94b3c);border-radius:8px}
+.carteSkin canvas{width:100%;height:auto;background:linear-gradient(180deg,#ffb52e,#d94b3c);border-radius:8px}
 .nomSkin{color:#ffd21f;text-align:center;font-size:.8rem}
 .carteSkin button{width:100%;padding:6px;font-size:.8rem}
 @media(max-width:800px){#grilleSkins{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -111,7 +111,7 @@ input{font:inherit;padding:10px;border-radius:12px;width:min(80%,290px);user-sel
 #passClasseEcran{position:absolute;inset:0;display:flex;background:#101b0d;color:#fff;overflow:hidden}
 #passProLateral{width:220px;background:linear-gradient(180deg,#ffd21f,#f39c12);color:#0d0926;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
 #passProLateral h1{margin:0;font-size:1.8rem}
-#passProLateral canvas{width:140px;height:160px;background:#ffdf6b;border:3px solid #0d0926;border-radius:16px}
+#passProLateral canvas{width:140px;height:auto;background:#ffdf6b;border:3px solid #0d0926;border-radius:16px}
 #passProActiver{background:#38e8c6;color:#0d0926;border:3px solid #0d0926;font-size:1.1rem;padding:12px;width:100%}
 #passProPrincipal{flex:1;background:linear-gradient(135deg,#124ea6,#071b4d);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 #passProHeader{display:flex;align-items:center;gap:10px}
@@ -124,7 +124,7 @@ input{font:inherit;padding:10px;border-radius:12px;width:min(80%,290px);user-sel
 .cartePassPro{position:relative;background:#1d5cff;border:3px solid #0d0926;border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:130px;cursor:pointer}
 .cartePassPro.verrouille{filter:grayscale(.7);opacity:.65;cursor:default}
 .cartePassPro.reclame{outline:3px solid #38e8c6}
-.cartePassPro canvas{width:100%;height:80px;background:#0b2d68;border-radius:8px}
+.cartePassPro canvas{width:100%;height:auto;background:#0b2d68;border-radius:8px}
 .visuelBoite{font-size:2.5rem}
 .nomRecompense{font-size:.75rem;text-align:center;color:#ffd21f}
 .etatRecompense{position:absolute;top:4px;right:6px;font-size:1.2rem}
@@ -302,7 +302,7 @@ boutonLobby(p,'retourPanneau')}
 function reclamerCadeauQuotidien(){const a=majCredits();if(a.dernierCadeau===dateDuJour())return;a.dernierCadeau=dateDuJour();a.p+=100;a.x=(a.x||0)+50;a.passX=(a.passX||0)+50;a.credits=(a.credits||0)+10;a.caisses=(a.caisses||0)+1;sauver();lobby();boutique()}
 function ouvrirParametres(){const p=el('panneau');p.textContent='';p.style.display='flex';const ajouter=(parent,tag,id,texte)=>{const e=document.createElement(tag);if(id)e.id=id;if(texte!=null)e.textContent=texte;parent.append(e);return e},ecran=ajouter(p,'div','parametresEcran'),carte=ajouter(ecran,'div','parametresCarte');ajouter(carte,'h1',null,'PARAMÈTRES');const musique=ajouter(carte,'button','parametresMusique',musiqueOn?'Musique : ON':'Musique : OFF');musique.onclick=()=>{basculerMusique();ouvrirParametres()};ajouter(carte,'label',null,'Volume de la musique');const slider=ajouter(carte,'input','volumeMusique');slider.type='range';slider.min='0';slider.max='100';slider.value=Math.round(volumeMusique*100);ajouter(carte,'span','volumeValeur',Math.round(volumeMusique*100)+' %');slider.oninput=()=>{volumeMusique=Number(slider.value)/100;sauvegarderMusique();el('volumeValeur').textContent=slider.value+' %'};boutonLobby(carte,'fermerParametres')}
 function ouvrirModes(){const p=el('panneau');p.textContent='';p.style.display='flex';const ajouter=(parent,tag,id,texte)=>{const e=document.createElement(tag);if(id)e.id=id;if(texte!=null)e.textContent=texte;parent.append(e);return e},ecran=ajouter(p,'div','modesEcran'),top=ajouter(ecran,'header','modesTop');boutonLobby(top,'modesRetour');ajouter(top,'h1',null,'MODES DE JEU À TROPHÉES');const contenu=ajouter(ecran,'div','modesContenu'),featured=ajouter(contenu,'aside','modeFeatured');featured.style.background=COULEURS_MODES[mode];ajouter(featured,'div','iconeModeFeatured',ICONES_MODES[mode]);ajouter(featured,'h2',null,MODES[mode]);ajouter(featured,'p',null,DESCRIPTIONS_MODES[mode]);ajouter(featured,'small',null,'MODE SÉLECTIONNÉ');const grille=ajouter(contenu,'div','grilleModes');MODES.forEach((nom,i)=>{const carte=ajouter(grille,'article');carte.className='carteMode'+(i===mode?' selectionne':'');carte.style.background=COULEURS_MODES[i];ajouter(carte,'small',null,'Nouvelle carte dans : 30h 25min');ajouter(carte,'div','iconeModeCarte',ICONES_MODES[i]);ajouter(carte,'h2',null,nom);ajouter(carte,'p',null,DESCRIPTIONS_MODES[i]);carte.onclick=()=>{mode=i;lobby();p.style.display='none'}})}
-function boutique(){const a=cpt(),p=el('panneau');a.s=a.s||[];p.textContent='';p.style.display='flex';const ajouter=(parent,tag,id,texte)=>{const e=document.createElement(tag);if(id)e.id=id;if(texte!=null)e.textContent=texte;parent.append(e);return e},portrait=(parent,hero,skin)=>{const canvas=ajouter(parent,'canvas');canvas.width=160;canvas.height=140;const c=canvas.getContext('2d');c.setTransform(1.6,0,0,1.6,80,82);robot(c,0,0,hero,skin);return canvas};
+function boutique(){const a=cpt(),p=el('panneau');a.s=a.s||[];p.textContent='';p.style.display='flex';const ajouter=(parent,tag,id,texte)=>{const e=document.createElement(tag);if(id)e.id=id;if(texte!=null)e.textContent=texte;parent.append(e);return e},portrait=(parent,hero,skin)=>{const canvas=ajouter(parent,'canvas');canvas.width=160;canvas.height=140;canvas.style.height='auto';const c=canvas.getContext('2d');c.setTransform(1.6,0,0,1.6,80,82);robot(c,0,0,hero,skin);return canvas};
 const ecran=ajouter(p,'div','shopEcran'),top=ajouter(ecran,'header','shopTop');boutonLobby(top,'shopRetour');ajouter(top,'h1',null,'SHOP');ajouter(top,'span','shopTrophees','◆ '+a.t);ajouter(top,'span','shopArgent','● '+a.p);ajouter(top,'span','shopXP','✦ '+(a.x||0));const musique=ajouter(top,'button','musiqueShop',musiqueOn?'🎵':'🔇');musique.onclick=basculerMusique;const parametres=ajouter(top,'button','parametresShop','⚙');parametres.onclick=ouvrirParametres;
 const principal=ajouter(ecran,'main','shopPrincipal'),offres=ajouter(principal,'div','shopOffres'),promo=ajouter(offres,'article','shopPromo');ajouter(promo,'h2',null,'COMPTES');ajouter(promo,'p',null,'Rejoins ton compte pour garder tes skins');portrait(promo,choisi,a.e[choisi]||0);const connecter=ajouter(promo,'button',null,'CONNECTER');connecter.onclick=comptes;
 const pack=ajouter(offres,'article','shopPack');ajouter(pack,'h2',null,'PACK SKINS');ajouter(pack,'p',null,'10 skins pour '+P[choisi].n);ajouter(pack,'div','shopBoxIcon','🎁');const voir=ajouter(pack,'button',null,'VOIR LES SKINS');voir.onclick=()=>fiche(choisi);
