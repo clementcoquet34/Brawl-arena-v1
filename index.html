@@ -436,7 +436,7 @@ const k=Math.pow(.3,dt);b.vx*=k;b.vy*=k;const p=J.find(j=>(b.t<=0||j!==b.q)&&Mat
 if(Math.abs(b.y-700)<150&&(b.x<35||b.x>1365)){const e=b.x<700?1:0;score[e]++;if(score[e]>=2)return fin(e===moi.eq);
 J.push(...morts.splice(0));for(const j of J){j.x=j.sx;j.y=j.sy;j.pv=j.max}B=[];engager()}}
 function afficherDegats(cible,deg){degatsAffiches.push({x:cible.x,y:cible.y-65,valeur:Math.round(deg),temps:1})}
-function projectileTouche(b,o){if(b.hit.has(o))return;const deg=b.j.bot?Math.min(b.deg,o.max*.35):b.deg;o.pv-=deg;if(!b.j.bot&&o.bot){statsCombat.touches++;statsCombat.degats+=deg;if(o.pv<=0&&!o.mortComptee){statsCombat.kills++;o.mortComptee=true}afficherDegats(o,deg)}o.calme=0;b.hit.add(o);if(mode===6&&o.butin>0){o.butin--;razzia.push({x:o.x,y:o.y,p:0})}
+function projectileTouche(b,o){if(b.hit.has(o))return;const deg=b.j.bot?Math.min(b.deg,o.max*.20):b.deg;o.pv-=deg;if(!b.j.bot&&o.bot){statsCombat.touches++;statsCombat.degats+=deg;if(o.pv<=0&&!o.mortComptee){statsCombat.kills++;o.mortComptee=true}afficherDegats(o,deg)}o.calme=0;b.hit.add(o);if(mode===6&&o.butin>0){o.butin--;razzia.push({x:o.x,y:o.y,p:0})}
 if(b.soin)b.j.pv=Math.min(b.j.max,b.j.pv+deg*.35);
 if(b.froid)o.ral=2.5;
 if(b.poison)o.poison={dps:deg*.18,t:3};
