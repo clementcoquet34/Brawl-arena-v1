@@ -369,6 +369,7 @@ carte.append(portrait,badge,nom);carte.onclick=()=>fiche(i);grille.append(carte)
 p.append(grille);boutonLobby(p,'retourHeros')}
 function fiche(i){const h=P[i],[att,sup,gad]=FICHE[i],a=majCredits(),p=el('panneau');a.e=a.e||[];a.s=a.s||[];p.textContent='';p.style.display='flex';
 const titre=document.createElement('h1');titre.textContent=h.n+' — 10 skins';p.append(titre);
+const portraitHero=document.createElement('canvas');portraitHero.width=220;portraitHero.height=171;portraitHero.style.cssText='width:220px;height:auto;border:3px solid #0d0926;border-radius:16px;background:linear-gradient(180deg,#ffb52e,#d94b3c);box-shadow:0 6px 20px #0005';const phc=portraitHero.getContext('2d');phc.setTransform(2.2,0,0,2.2,110,100);robot(phc,0,0,i,a.e[i]||0);p.append(portraitHero);
 for(const t of['Vie : '+h.pv,'Vitesse : '+h.v,'Attaque : '+att+' ('+h.deg+' dégâts par tir, portée '+h.port+')','Super : '+sup,'Gadget : '+gad]){const q=document.createElement('p');q.textContent=t;p.append(q)}
 const deverrouille=a.unlocked.includes(i),cout=coutHero(i);
 const choisir=document.createElement('button');choisir.textContent=deverrouille?'Choisir ce héros':'Débloquer — '+cout+' crédits';choisir.style.background='#ffd500';choisir.style.color='#0d0926';choisir.disabled=!deverrouille&&(a.credits||0)<cout;choisir.onclick=()=>{if(!deverrouille){if((a.credits||0)<cout)return;a.credits-=cout;a.unlocked.push(i);sauver();lobby();fiche(i);return}choisi=i;lobby();p.style.display='none'};
